@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>MOLAN HUB</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0b1020;
+  color: #f4f6ff;
+  min-height: 100vh;
+}
+
+header {
+  padding: 25px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #6595ff;
+}
+
+.clock {
+  font-size: 14px;
+  color: #aab5d0;
+}
+
+.container {
+  width: 92%;
+  max-width: 850px;
+  margin: auto;
+}
+
+.welcome {
+  background: linear-gradient(135deg,#1c3470,#5539a4);
+  padding: 28px;
+  border-radius: 20px;
+  margin: 15px 0 25px;
+  box-shadow: 0 10px 35px #243b7540;
+}
+
+.welcome h1 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: #d4ddff;
+  line-height: 1.6;
+}
+
+.section-title {
+  font-size: 19px;
+  margin: 25px 0 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 13px;
+}
+
+.card {
+  background: #171f35;
+  border: 1px solid #293654;
+  padding: 20px;
+  border-radius: 17px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.card:active {
+  transform: scale(.96);
+}
+
+.card .icon {
+  font-size: 29px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.card p {
+  color: #9daac5;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.panel {
+  display: none;
+  background: #171f35;
+  border: 1px solid #293654;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.panel.active {
+  display: block;
+}
+
+.panel h2 {
+  margin-bottom: 17px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid #354463;
+  background: #0d1428;
+  color: white;
+  outline: none;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+button {
+  border: none;
+  background: #477fff;
+  color: white;
+  padding: 12px 17px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button.secondary {
+  background: #303d5a;
+}
+
+.result {
+  padding: 15px;
+  background: #0d1428;
+  border-radius: 10px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.task {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin-top: 9px;
+  background: #0d1428;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.task.done span {
+  text-decoration: line-through;
+  color: #8290aa;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  color: #71809f;
+  font-size: 12px;
+}
+
+@media(min-width:600px) {
+  .grid {
+    grid-template-columns: repeat(4,1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MOLAN<span> HUB.</span></div>
+  <div class="clock" id="clock">00:00:00</div>
+</header>
+
+<main class="container">
+
+<section class="welcome">
+  <h1>Welcome to MOLAN HUB</h1>
+  <p>
+    Satu tempat untuk berbagai aktivitas.
+    Praktis, sederhana, dan modern.
+  </p>
+</section>
+
+<h2 class="section-title">Explore Features</h2>
+
+<div class="grid">
+
+<div class="card" onclick="openPanel('calculator')">
+  <div class="icon">🧮</div>
+  <h3>Kalkulator</h3>
+  <p>Hitung dengan mudah.</p>
+</div>
+
+<div class="card" onclick="openPanel('notes')">
+  <div class="icon">📝</div>
+  <h3>Catatan</h3>
+  <p>Simpan ide penting.</p>
+</div>
+
+<div class="card" onclick="openPanel('tasks')">
+  <div class="icon">✅</div>
+  <h3>To-do List</h3>
+  <p>Atur daftar kegiatan.</p>
+</div>
+
+<div class="card" onclick="openPanel('time')">
+  <div class="icon">🕒</div>
+  <h3>Jam Digital</h3>
+  <p>Lihat waktu sekarang.</p>
+</div>
+
+</div>
+
+<!-- CALCULATOR -->
+<section class="panel" id="calculator">
+<h2>🧮 Kalkulator</h2>
+
+<input id="calcInput" placeholder="Contoh: 25 * 4 + 10">
+
+<button onclick="calculate()">Hitung</button>
+<button class="secondary" onclick="clearCalc()">Hapus</button>
+
+<div class="result" id="calcResult">
+Hasil akan muncul di sini.
+</div>
+</section>
+
+<!-- NOTES -->
+<section class="panel" id="notes">
+<h2>📝 Catatan</h2>
+
+<textarea id="noteInput" rows="4"
+placeholder="Tuliskan ide atau catatanmu..."></textarea>
+
+<button onclick="saveNote()">Simpan Catatan</button>
+
+<div id="noteList"></div>
+</section>
+
+<!-- TASKS -->
+<section class="panel" id="tasks">
+<h2>✅ To-do List</h2>
+
+<input id="taskInput"
+placeholder="Masukkan kegiatan...">
+
+<button onclick="addTask()">Tambah</button>
+
+<div id="taskList"></div>
+</section>
+
+<!-- TIME -->
+<section class="panel" id="time">
+<h2>🕒 Jam Digital</h2>
+
+<div class="result" style="text-align:center">
+  <h1 id="bigClock">00:00:00</h1>
+  <p id="dateText"></p>
+</div>
+</section>
+
+</main>
+
+<footer>
+  MOLAN HUB © 2026<br>
+  Built with HTML, CSS & JavaScript.
+</footer>
+
+<script>
+
+function updateClock() {
+  const now = new Date();
+
+  const time = now.toLocaleTimeString('id-ID');
+
+  document.getElementById('clock').textContent = time;
+  document.getElementById('bigClock').textContent = time;
+
+  document.getElementById('dateText').textContent =
+    now.toLocaleDateString('id-ID', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+function openPanel(id) {
+  document.querySelectorAll('.panel').forEach(panel => {
+    panel.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  document.getElementById(id).scrollIntoView({
+    behavior: 'smooth',
+    block: 'nearest'
+  });
+}
+
+function calculate() {
+  const input = document.getElementById('calcInput').value;
+
+  try {
+    if (!/^[0-9+\-*/().%\s]+$/.test(input)) {
+      throw new Error();
+    }
+
+    const result = Function(
+      '"use strict"; return (' + input + ')'
+    )();
+
+    if (!Number.isFinite(result)) {
+      throw new Error();
+    }
+
+    document.getElementById('calcResult').textContent =
+      'Hasil: ' + result;
+
+  } catch {
+    document.getElementById('calcResult').textContent =
+      'Perhitungan tidak valid.';
+  }
+}
+
+function clearCalc() {
+  document.getElementById('calcInput').value = '';
+  document.getElementById('calcResult').textContent =
+    'Hasil akan muncul di sini.';
+}
+
+function saveNote() {
+  const input = document.getElementById('noteInput');
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  const notes = JSON.parse(
+    localStorage.getItem('molan_notes') || '[]'
+  );
+
+  notes.push(text);
+
+  localStorage.setItem(
+    'molan_notes',
+    JSON.stringify(notes)
+  );
+
+  input.value = '';
+  renderNotes();
+}
+
+function renderNotes() {
+  const notes = JSON.parse(
+    localStorage.getItem('molan_notes') || '[]'
+  );
+
+  document.getElementById('noteList').replaceChildren();
+
+  notes.forEach((note,index) => {
+    const item = document.createElement('div');
+    item.className = 'task';
+
+    const text = document.createElement('span');
+    text.textContent = note;
+
+    const button = document.createElement('button');
+    button.textContent = 'Hapus';
+    button.className = 'secondary';
+
+    button.onclick = () => {
+      notes.splice(index,1);
+
+      localStorage.setItem(
+        'molan_notes',
+        JSON.stringify(notes)
+      );
+
+      renderNotes();
+    };
+
+    item.append(text,button);
+    document.getElementById('noteList').append(item);
+  });
+}
+
+function addTask() {
+  const input = document.getElementById('taskInput');
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  const tasks = JSON.parse(
+    localStorage.getItem('molan_tasks') || '[]'
+  );
+
+  tasks.push({
+    text: text,
+    done: false
+  });
+
+  localStorage.setItem(
+    'molan_tasks',
+    JSON.stringify(tasks)
+  );
+
+  input.value = '';
+  renderTasks();
+}
+
+function renderTasks() {
+  const tasks = JSON.parse(
+    localStorage.getItem('molan_tasks') || '[]'
+  );
+
+  const list = document.getElementById('taskList');
+  list.replaceChildren();
+
+  tasks.forEach((task,index) => {
+    const item = document.createElement('div');
+    item.className = 'task' + (task.done ? ' done' : '');
+
+    const label = document.createElement('span');
+    label.textContent = task.text;
+
+    const actions = document.createElement('div');
+
+    const check = document.createElement('button');
+    check.textContent = task.done ? 'Undo' : 'Selesai';
+    check.className = 'secondary';
+
+    check.onclick = () => {
+      tasks[index].done = !tasks[index].done;
+      localStorage.setItem(
+        'molan_tasks',
+        JSON.stringify(tasks)
+      );
+      renderTasks();
+    };
+
+    const del = document.createElement('button');
+    del.textContent = 'X';
+
+    del.onclick = () => {
+      tasks.splice(index,1);
+      localStorage.setItem(
+        'molan_tasks',
+        JSON.stringify(tasks)
+      );
+      renderTasks();
+    };
+
+    actions.append(check,del);
+    item.append(label,actions);
+    list.append(item);
+  });
+}
+
+renderNotes();
+renderTasks();
+
+</script>
+
+</body>
+</html>
